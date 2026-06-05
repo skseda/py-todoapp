@@ -4,7 +4,7 @@
         "title": "Test Task 2",
         "description": "sample task 2",
         "due_date": "2026-06-11",
-        "status": "Completed"
+        "status": "Deleted"
     },
     {
         "id": 2,

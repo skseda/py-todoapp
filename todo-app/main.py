@@ -3,7 +3,7 @@ import task_manager
 
 def main():
     manager = task_manager.TaskManager()
-    manager.load_tasks()
+    manager.load_json_tasks()
 
     while True:
         print("\nTodo App")
