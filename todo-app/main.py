@@ -3,6 +3,7 @@ import task_manager
 
 def main():
     manager = task_manager.TaskManager()
+    manager.load_tasks()
 
     while True:
         print("\nTodo App")
@@ -18,7 +19,7 @@ def main():
             title = input("Task Title: ")
             description = input("Task Description: ")
             due_date = input("Due Date (YYYY-MM-DD): ")
-            new_task = task.Task(title, description, due_date)
+            new_task = task.Task(len(manager.tasks) + 1, title, description, due_date)
             manager.add_task(new_task)
         elif choice == "2":
             manager.view_tasks()
