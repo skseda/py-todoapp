@@ -16,8 +16,11 @@ class TaskManager:
             task.display()
 
     def complete_task(self, task_number):
-        self.tasks[task_number - 1].status = "Completed"
-        self.update_tasks()
+        if 1 <= task_number <= len(self.tasks):
+            self.tasks[task_number - 1].status = "Completed"
+            self.update_tasks()
+        else:
+            print("Invalid Task Number. Please try again.")
 
     def delete_task(self, task_number):
         del self.tasks[task_number - 1]
@@ -37,11 +40,16 @@ class TaskManager:
         with open("todo-app/tasks.json", "r") as file:
             tasks = json.load(file)
 
+        # Build a lookup for updated task statuses to avoid nested loops
+        updated_tasks_lookup = {u["id"]: u["status"] for u in updated_tasks}
+
+        # Update only tasks that are not already completed and that exist in the
+        # updated tasks lookup.
         for task in tasks:
-            for updated in updated_tasks:
-                if task["id"] == updated["id"]:
-                    task["status"] = "Completed"
-                    break
+            if task.get("status") != "Completed":
+                task_id = task.get("id")
+                if task_id in updated_tasks_lookup:
+                    task["status"] = updated_tasks_lookup[task_id]
 
         with open("todo-app/tasks.json", "w") as file:
             json.dump(tasks, file, indent=4)

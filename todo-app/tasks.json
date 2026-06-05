@@ -11,7 +11,7 @@
         "title": "Test Task 3",
         "description": "Sample task 3",
         "due_date": "2026-06-12",
-        "status": "Not Started"
+        "status": "Completed"
     },
     {
         "id": 3,
